@@ -1,0 +1,7 @@
+**/.vs/
+**/bin/
+**/obj/
+*.user
+*.suo
+song_cache.json
+library.json

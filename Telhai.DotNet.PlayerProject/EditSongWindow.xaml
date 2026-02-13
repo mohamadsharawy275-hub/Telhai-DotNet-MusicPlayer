@@ -1,0 +1,87 @@
+<Window x:Class="Telhai.DotNet.PlayerProject.EditSongWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:conv="clr-namespace:Telhai.DotNet.PlayerProject.Converters"
+        mc:Ignorable="d"
+        Title="Edit Song" Height="520" Width="720"
+        Background="#222" Foreground="White" WindowStartupLocation="CenterOwner">
+
+    <Window.Resources>
+        <conv:ArtworkUriConverter x:Key="ArtworkConverter" />
+    </Window.Resources>
+
+    <Grid Margin="15">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="3*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Cover -->
+        <Border Grid.Column="0" CornerRadius="10" Background="#333" Padding="10" Margin="0,0,15,0">
+            <StackPanel>
+                <Image Height="220" Stretch="UniformToFill"
+                       Source="{Binding ArtworkSource, Converter={StaticResource ArtworkConverter}}"/>
+                <TextBlock Text="File path:" Margin="0,10,0,0" Foreground="#AAA"/>
+                <TextBlock Text="{Binding FilePath}" TextWrapping="Wrap" FontSize="12"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Details -->
+        <Border Grid.Column="1" CornerRadius="10" Background="#333" Padding="15">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="Song data" FontSize="18" FontWeight="Bold"/>
+
+                <StackPanel Grid.Row="1" Margin="0,10,0,0">
+                    <TextBlock Text="Track (from API cache):" Foreground="#AAA"/>
+                    <TextBlock Text="{Binding TrackName}"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="2" Margin="0,10,0,0">
+                    <TextBlock Text="Artist (from API cache):" Foreground="#AAA"/>
+                    <TextBlock Text="{Binding ArtistName}"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="3" Margin="0,10,0,0">
+                    <TextBlock Text="Album (from API cache):" Foreground="#AAA"/>
+                    <TextBlock Text="{Binding AlbumName}"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="4" Margin="0,15,0,0">
+                    <TextBlock Text="Custom title (edit):" Foreground="#AAA"/>
+                    <TextBox Text="{Binding CustomTitle, UpdateSourceTrigger=PropertyChanged}" Height="28" Background="#222" Foreground="White"/>
+
+                    <TextBlock Text="Images for slideshow:" Margin="0,15,0,5" Foreground="#AAA"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <ListBox ItemsSource="{Binding Images}" SelectedItem="{Binding SelectedImage}" Background="#222" Height="180"/>
+
+                        <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                            <Button Content="Add" Command="{Binding AddImageCommand}" Width="90" Margin="0,0,0,8"/>
+                            <Button Content="Remove" Command="{Binding RemoveImageCommand}" Width="90"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+
+                <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+                    <Button Content="Save" Command="{Binding SaveCommand}" Width="100" Height="32" Background="#007ACC" Foreground="White"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
